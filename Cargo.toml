@@ -1,0 +1,28 @@
+[package]
+name = "miniprojet-porte"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Embassy crates
+embassy-executor = { version = "0.10.0", features = ["defmt", "platform-cortex-m", "executor-thread"]}
+embassy-time = { version = "0.5.1", features = ["defmt"]}
+embassy-stm32 = { version = "0.6.0", features = ["defmt", "stm32f411ve", "time-driver-any", "exti"]}
+embassy-sync = "0.8.0"
+embassy-futures = "0.1.2"
+
+# Debugging
+defmt = "1.0.1"
+defmt-rtt = "1.0.0"
+
+# Cortex dependencies 
+cortex-m = { version = "0.7.6", features = ["critical-section-single-core"]}
+cortex-m-rt = "0.7.0"
+
+# Panic behaviour
+panic-probe = { version = "1.0.0", features = ["print-defmt"]}
+
+[package.metadata.embassy]
+build = [
+    { target = "thumbv7em-none-eabihf"}
+]
