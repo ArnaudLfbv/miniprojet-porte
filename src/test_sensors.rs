@@ -34,9 +34,10 @@ pub async fn test_buzzer(mut pwm: SimplePwm<'static, embassy_stm32::peripherals:
 }
 
 #[embassy_executor::task]
-pub async fn test_laser_emit(input: ExtiInput<'static, mode::Async>) -> ! {
+pub async fn test_laser_emit(mut input: ExtiInput<'static, mode::Async>) -> ! {
     // Laser emitter test code would go here
     loop {
+        input.wait_for_falling_edge().await;
         Timer::after_secs(1).await;
         defmt::info!("Laser emitter test task running, waiting for input...");
     }   
